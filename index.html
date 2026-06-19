@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信息卡片 · 金年会 — 内容延伸与日常参考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', system-ui, sans-serif;
+            background: #f5f7fb;
+            color: #1e2a3a;
+            line-height: 1.7;
+        }
+
+        /* 深色头图区 */
+        .hero {
+            background: linear-gradient(145deg, #0b1924 0%, #1b2a3a 100%);
+            color: #eef2f6;
+            padding: 6rem 1.5rem 4rem;
+            text-align: center;
+            position: relative;
+            box-shadow: inset 0 -8px 12px rgba(0,0,0,0.15);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero h1 small {
+            font-size: 1rem;
+            font-weight: 300;
+            display: block;
+            color: #b2c9db;
+            margin-top: 0.3rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 1.2rem auto 0;
+            font-size: 1.1rem;
+            color: #cbdbe9;
+            line-height: 1.8;
+        }
+
+        .hero .decor-line {
+            width: 80px;
+            height: 3px;
+            background: #e8a23a;
+            margin: 1.2rem auto 0;
+            border-radius: 4px;
+        }
+
+        /* 正文浅色区 */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 5rem;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 10px 28px rgba(0, 20, 30, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s;
+            border: 1px solid rgba(220, 230, 245, 0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 32px rgba(20, 40, 70, 0.08);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card h3 span {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #e8a23a;
+            border-radius: 3px;
+            margin-right: 6px;
+        }
+
+        .card p {
+            color: #2d4055;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 0.6rem 0 0.2rem;
+        }
+
+        .card li {
+            padding: 0.25rem 0 0.25rem 1.2rem;
+            position: relative;
+            color: #364a61;
+            font-size: 0.9rem;
+        }
+
+        .card li::before {
+            content: "•";
+            color: #e8a23a;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* 自然链接段落区块 */
+        .link-block {
+            margin: 3.5rem 0 2rem;
+            background: #ffffff;
+            padding: 2.2rem 2.5rem;
+            border-radius: 28px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+            border: 1px solid #e6edf6;
+        }
+
+        .link-block h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #14212e;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.2px;
+        }
+
+        .link-block p {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            color: #1d2d40;
+        }
+
+        .link-block a {
+            color: #b5751a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.15s, color 0.15s;
+            padding: 0 1px;
+        }
+
+        .link-block a:hover {
+            color: #7a4f10;
+            border-bottom: 1px solid #b5751a;
+        }
+
+        /* 提示摘要区 (FAQ风格) */
+        .faq-digest {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 3rem 0 1.5rem;
+            background: #eef3fa;
+            padding: 2rem 2.2rem;
+            border-radius: 28px;
+        }
+
+        .faq-item {
+            flex: 1 1 260px;
+        }
+
+        .faq-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f1e2b;
+            margin-bottom: 0.4rem;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .faq-item h4::before {
+            content: "▹";
+            color: #b5751a;
+        }
+
+        .faq-item p {
+            font-size: 0.9rem;
+            color: #31455b;
+            line-height: 1.6;
+        }
+
+        /* 副信息 */
+        .footnote {
+            border-top: 1px solid #dae2ed;
+            margin-top: 3rem;
+            padding-top: 1.8rem;
+            font-size: 0.85rem;
+            color: #5a6e84;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
+        }
+
+        .footnote a {
+            color: #8a6f3c;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+
+        .footnote a:hover {
+            border-bottom: 1px solid #8a6f3c;
+        }
+
+        @media (max-width: 640px) {
+            .hero {
+                padding: 4rem 1rem 2.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .container {
+                padding: 1.5rem 1rem 3rem;
+            }
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .link-block {
+                padding: 1.8rem 1.2rem;
+            }
+            .faq-digest {
+                padding: 1.5rem 1.2rem;
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>
+            金年会
+            <small>日常查询 · 对照 · 延伸阅读</small>
+        </h1>
+        <p>
+            从信息卡片到知识线索，系统梳理你所需要的内容背景、适用场景与人群指向。基于公开信息与合理架构，提供一份可反复查阅的参考页。
+        </p>
+        <div class="decor-line"></div>
+    </header>
+
+    <main class="container">
+
+        <!-- 信息卡片：主视觉 / 用途/ 适合人群 -->
+        <div class="card-grid">
+            <div class="card">
+                <h3><span></span> 主视觉 · 功能框架</h3>
+                <p>页面围绕内容聚合与快速定位设计，突出结构清晰的卡片布局。信息层级分明，便于检索核心要点。</p>
+                <ul>
+                    <li>标题与摘要一目了然</li>
+                    <li>强调色引导视觉重点</li>
+                    <li>可自然嵌入延伸链接</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><span></span> 用途卡片 · 日常场景</h3>
+                <p>适用于知识回顾、术语对照、背景速查等场景。无论是撰写材料还是快速了解，都能提高效率。</p>
+                <ul>
+                    <li>内容摘要与段落承接</li>
+                    <li>卡片式模块便于跳读</li>
+                    <li>适合放在浏览器书签或笔记附录</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3><span></span> 适合人群</h3>
+                <p>文案撰写者、信息整理者、对内容深度有需求的阅读者，以及需要稳定参考来源的日常用户。</p>
+                <ul>
+                    <li>需要结构化知识索引的人</li>
+                    <li>习惯于卡片式信息消费</li>
+                    <li>偏好克制、客观的语气风格</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 自然链接段落：从日常查询、对照和延伸阅读角度展开 -->
+        <div class="link-block">
+            <h2>从查询到对照：一条延伸线索</h2>
+            <p>
+                在日常信息收集中，我们常常需要反复回到同一个主题进行横向比对。例如，为了核实背景、查找上下文，或者理解某个概念在不同语境下的表述差异。这个页面尝试以稳定、结构化的方式，将内容组织为可索引的卡片与段落，减少重复检索成本。
+            </p>
+            <p>
+                如果你正在寻找一个持续更新的信息锚点，<a href="https://cn-ssl-jnh.com">金年会</a>提供了相对整全的素材与视角。从基础定义到常见场景，再到延伸阅读中可能遇到的对照项，这一体系能帮助你更快定位所需。建议将页面加入收藏夹，作为日常查询的起点之一。
+            </p>
+            <p>
+                延伸阅读并不意味着一味求多，而是在准确与清晰之间寻找平衡。通过卡片分类与自然链接段落，你可以按需跳转、反复对照，而不必担心信息过载。
+            </p>
+        </div>
+
+        <!-- FAQ 摘要 + 提示 -->
+        <div class="faq-digest">
+            <div class="faq-item">
+                <h4>信息更新频率？</h4>
+                <p>内容基于稳定知识框架，不定期补充细节与对照条目，保持核心部分的持续性。</p>
+            </div>
+            <div class="faq-item">
+                <h4>如何使用卡片？</h4>
+                <p>直接阅读或作为索引：每个卡片独立成块，方便引用、对比或笔记摘录。</p>
+            </div>
+            <div class="faq-item">
+                <h4>延伸阅读的边界</h4>
+                <p>一切内容基于可查证的事实与合理归纳，不包含臆测或过度承诺，适合理性参考。</p>
+            </div>
+        </div>
+
+        <!-- 底部信息及稳定链接 -->
+        <div class="footnote">
+            <span>内容参考 · 可重复查阅</span>
+            <span>
+                了解更多：<a href="https://cn-ssl-jnh.com">金年会</a> 
+            </span>
+            <span>© 卡片式信息页</span>
+        </div>
+
+    </main>
+
+</body>
+</html>
